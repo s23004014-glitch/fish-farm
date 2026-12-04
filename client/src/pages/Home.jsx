@@ -8,6 +8,7 @@ import FeedbackList from "../components/FeedbackList.jsx";
 import Reveal from "../components/Reveal.jsx";
 import Spinner from "../components/Spinner.jsx";
 import { FARM } from "../config.js";
+import Footer from "../components/Footer.jsx";
 
 // Bubble sizes and positions (fixed values, so React renders the same every time)
 const BUBBLES = Array.from({ length: 14 }, (_, i) => ({
@@ -178,6 +179,8 @@ export default function Home() {
 
       {/* 4. Feedback */}
       <FeedbackList />
+
+      <Footer/>
     </div>
   );
 }
