@@ -8,6 +8,7 @@ import FeedbackList from "../components/FeedbackList.jsx";
 import Reveal from "../components/Reveal.jsx";
 import Spinner from "../components/Spinner.jsx";
 import { FARM } from "../config.js";
+import Footer from "../components/Footer.jsx";
 
 // Bubble sizes and positions (fixed values, so React renders the same every time)
 const BUBBLES = Array.from({ length: 14 }, (_, i) => ({
@@ -113,13 +114,13 @@ export default function Home() {
         <div ref={contentRef} className="relative z-10 mx-auto max-w-3xl px-4 text-center">
           <h1 className="text-4xl font-bold leading-tight sm:text-5xl md:text-6xl">
             <span className="inline-block overflow-hidden pb-2 align-bottom">
-              <span className="hero-word inline-block">Bring the</span>
+              <span className="hero-word inline-block">Discover the</span>
             </span>{" "}
             <span className="inline-block overflow-hidden pb-2 align-bottom">
-              <span className="hero-word inline-block bg-gradient-to-r from-aqua-300 to-lagoon-400 bg-clip-text text-transparent">Ocean</span>
+              <span className="hero-word inline-block bg-gradient-to-r from-aqua-300 to-lagoon-400 bg-clip-text text-transparent">Beauty of Aquatic</span>
             </span>{" "}
             <span className="inline-block overflow-hidden pb-2 align-bottom">
-              <span className="hero-word inline-block">Home</span>
+              <span className="hero-word inline-block">Life</span>
             </span>
           </h1>
 
@@ -178,6 +179,8 @@ export default function Home() {
 
       {/* 4. Feedback */}
       <FeedbackList />
+
+      <Footer/>
     </div>
   );
 }

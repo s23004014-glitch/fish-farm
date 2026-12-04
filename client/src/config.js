@@ -2,7 +2,7 @@
 export const FARM = {
   name: "AquaPlus",
   tagline: "Healthy, colorful ornamental fish from Sri Lanka",
-  address: "123 Lake Road, Negombo, Sri Lanka",
+  address: "123 dabulla, kurunagala, Sri Lanka",
   phone: "+94 77 123 4567",
   email: "info@bluelagoonfish.lk",
   facebook: "https://facebook.com/",

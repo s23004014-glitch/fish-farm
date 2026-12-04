@@ -2,7 +2,6 @@ import { useEffect } from "react";
 import { Routes, Route, Link, useLocation } from "react-router-dom";
 
 import Navbar from "./components/Navbar.jsx";
-import Footer from "./components/Footer.jsx";
 import ProtectedRoute from "./components/ProtectedRoute.jsx";
 
 import Home from "./pages/Home.jsx";
@@ -73,7 +72,6 @@ export default function App() {
         </Routes>
       </main>
 
-      <Footer />
     </div>
   );
 }

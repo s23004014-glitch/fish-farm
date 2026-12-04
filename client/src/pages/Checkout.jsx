@@ -13,7 +13,7 @@ const USE_TEST_CARD = import.meta.env.VITE_TEST_CARD === "true";
 
 // The two ways to pay
 const methods = [
-  { id: "COD", icon: "💵", title: "Cash on Delivery", text: "Pay in cash when your fish arrive." },
+  { id: "CASH", icon: "💵", title: "Cash on Delivery", text: "Pay in cash when your fish arrive." },
   { id: "CARD", icon: "💳", title: "Pay with card", text: "Secure checkout by PayHere. Your card details never reach our website." },
 ];
 
@@ -28,7 +28,7 @@ const Checkout = () => {
     phone: user?.phone || "",
     address: user?.address || "",
   });
-  const [paymentMethod, setPaymentMethod] = useState("COD");
+  const [paymentMethod, setPaymentMethod] = useState("CASH");
   const [submitting, setSubmitting] = useState(false);
   const [paying, setPaying] = useState(false); // true while the PayHere window is open
   const [cardOrder, setCardOrder] = useState(null);
