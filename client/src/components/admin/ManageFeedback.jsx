@@ -16,7 +16,7 @@ export default function ManageFeedback() {
   }, []);
 
   const remove = async (item) => {
-    if (!window.confirm("Delete this feedback? It will disappear from the Home page.")) return;
+    // if (!window.confirm("Delete this feedback? It will disappear from the Home page.")) return;
     try {
       await api.delete(`/admin/feedback/${item._id}`);
       setList((old) => old.filter((f) => f._id !== item._id));
