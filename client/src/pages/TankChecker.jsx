@@ -88,6 +88,24 @@ const TankChecker = () => {
             {loading ? 'Checking...' : 'Check compatibility'}
             </button>
         </form>
+
+        {result && (
+        <div className={`mt-6 rounded-2xl border p-5 ${STYLE[result.level].box}`}>
+          <h2 className="text-xl font-semibold">{STYLE[result.level].title}</h2>
+          <p className="mt-1 text-sm opacity-80">
+            Water needed for these fish: about {result.litresNeeded} L (your tank: {tank} L)
+          </p>
+          <ul className="mt-3 space-y-2">
+            {result.issues.map((it, i) => (
+              <li key={i} className="flex gap-2">
+                <span className={STYLE[it.level].dot}>●</span>
+                <span>{it.text}</span>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-4 text-xs opacity-70">This is a general guide. Ask our team if you are not sure.</p>
+        </div>
+      )}
     </section>
   )
 }
