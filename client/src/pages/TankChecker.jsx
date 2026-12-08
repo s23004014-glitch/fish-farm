@@ -1,4 +1,6 @@
 import React from 'react'
+import { useSearchParams } from 'react-router-dom'
+import { useState } from 'react'
 
 const STYLE = {
   green: { box: 'border-green-400 bg-green-500/15 text-green-200', dot: 'text-green-400', title: 'Good match' },
@@ -7,6 +9,10 @@ const STYLE = {
 };
 
 const TankChecker = () => {
+
+    const [params] = useSearchParams();
+    const [species, setSpecies] = useState([]);
+
   return (
     <div>TankChecker</div>
   )
