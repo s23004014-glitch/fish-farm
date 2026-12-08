@@ -13,4 +13,7 @@ export function findSpecies(name) {
 export function checkCompatibility(items, tankLitres) {
   const issues = [];
   const add = (level, text) => issues.push({ level, text });
+
+  // 1. Match every name to a species and join duplicates
+  const merged = new Map();
 }
