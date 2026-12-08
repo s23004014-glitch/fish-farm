@@ -64,6 +64,29 @@ const TankChecker = () => {
                 <span className='text-white/70 text-sm'>Tank Size (Litres)</span>
                 <input type="number" min="5" max="10000" value={tank} onChange={(e) => setTank(e.target.value)} className={`${field} mt-1 w-40 block`} />
             </label>
+
+            <div className="space-y-2">
+            <span className="text-sm text-white/70">Fish you want to keep</span>
+            {rows.map((row, i) => (
+                <div key={i} className="flex gap-2">
+                <select value={row.name} onChange={(e) => updateRow(i, 'name', e.target.value)} className={`${field} flex-1`}>
+                    <option value="" className="text-black">Choose a fish...</option>
+                    {species.map((s) => (
+                    <option key={s.key} value={s.name} className="text-black">{s.name}</option>
+                    ))}
+                </select>
+                <input type="number" min="1" max="100" value={row.qty} onChange={(e) => updateRow(i, 'qty', e.target.value)} className={`${field} w-20`} aria-label="Quantity" />
+                <button type="button" onClick={() => removeRow(i)} className="rounded-lg border border-white/20 px-3 hover:bg-white/10" aria-label="Remove fish">✕</button>
+                </div>
+            ))}
+            <button type="button" onClick={addRow} className="text-sm text-cyan-300 hover:underline">+ Add another fish</button>
+            </div>
+
+            {error && <p className="text-red-300">{error}</p>}
+
+            <button type="submit" disabled={loading} className="rounded-full bg-cyan-400 px-6 py-2 font-semibold text-slate-900 hover:bg-cyan-300 disabled:opacity-60">
+            {loading ? 'Checking...' : 'Check compatibility'}
+            </button>
         </form>
     </section>
   )
