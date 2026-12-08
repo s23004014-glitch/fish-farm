@@ -94,4 +94,15 @@ export function checkCompatibility(items, tankLitres) {
     else if (sp.keepAlone && list.length > 1) add('orange', `${sp.name} is best kept alone or with very calm fish.`);
     if (sp.school > 1 && qty < sp.school) add('orange', `${sp.name} feels safe in groups. Keep at least ${sp.school}.`);
   }
+
+  // 6. Overall result
+  const level = issues.some((x) => x.level === 'red') ? 'red' : issues.some((x) => x.level === 'orange') ? 'orange' : 'green';
+  if (level === 'green') add('green', 'Good news: no problems found for this group in this tank.');
+  issues.sort((x, y) => ['red', 'orange', 'green'].indexOf(x.level) - ['red', 'orange', 'green'].indexOf(y.level));
+  return {
+    level,
+    issues,
+    litresNeeded: needed,
+    species: list.map((x) => ({ name: x.sp.name, qty: x.qty })),
+  };
 }
