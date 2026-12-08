@@ -33,7 +33,25 @@ const TankChecker = () => {
     const addRow = () => rows.length < 10 && setRows((r) => [...r, { name: '', qty: 1 }]);
     const removeRow = (i) => setRows((r) => (r.length > 1 ? r.filter((_, idx) => idx !== i) : r));
 
+    const check = async (e) => {
+    e.preventDefault();
+    setError('');
+    setResult(null);
+    const items = rows.filter((r) => r.name).map((r) => ({ name: r.name, qty: Number(r.qty) }));
+    if (items.length === 0) return setError('Please choose at least one fish.');
+    setLoading(true);
+    try {
+      const res = await api.post('/compat/check', { tankLitres: Number(tank), items });
+      setResult(res.data);
+    } catch (err) {
+      setError(err.response?.data?.message || 'Something went wrong. Please try again.');
+    } finally {
+      setLoading(false);
+    }
+  };
 
+  const field = 'rounded-lg border border-white/20 bg-white/10 px-3 py-2 text-white outline-none focus:border-cyan-300';
+ 
   return (
     <div>TankChecker</div>
   )
