@@ -43,7 +43,7 @@ const links = [
   { to: "/tank-checker", label: "Tank Checker" },
 ];
 
-export default function Navbar() {
+const Navbar = () => {
   const { user, logout } = useAuth();
   const { cartCount } = useCart();
   const { pathname } = useLocation();
@@ -232,3 +232,5 @@ export default function Navbar() {
     </header>
   );
 }
+
+export default Navbar;
