@@ -58,6 +58,13 @@ const TankChecker = () => {
         <p className="mt-2 text-white/70">
         Tell us your tank size and the fish you want. We check tank size, water, behaviour and group size.
         </p>
+
+        <form onSubmit={check} className="mt-6 space-y-4 rounded-2xl border border-white/20 bg-white/10 p-5">
+            <label className='block'>
+                <span className='text-white/70 text-sm'>Tank Size (Litres)</span>
+                <input type="number" min="5" max="10000" value={tank} onChange={(e) => setTank(e.target.value)} className={`${field} mt-1 w-40 block`} />
+            </label>
+        </form>
     </section>
   )
 }
