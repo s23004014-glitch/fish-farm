@@ -31,4 +31,16 @@ export function checkCompatibility(items, tankLitres) {
   if (list.length === 0) {
     return { level: 'orange', issues, litresNeeded: 0, species: [] };
   }
+
+  // 2. Tank size
+  const needed = list.reduce((sum, x) => sum + x.sp.litresPerFish * x.qty, 0);
+  for (const { sp } of list) {
+    if (tankLitres < sp.minTank) {
+      add('red', `${sp.name} needs a tank of at least ${sp.minTank} L. Your tank is ${tankLitres} L.`);
+    }
+  }
+  if (needed > tankLitres) {
+    const level = needed > tankLitres * 1.3 ? 'red' : 'orange';
+    add(level, `Too many fish for this tank: about ${needed} L is needed, your tank is ${tankLitres} L.`);
+  }
 }
