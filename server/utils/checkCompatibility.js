@@ -58,4 +58,35 @@ export function checkCompatibility(items, tankLitres) {
     if (pw < 0.3) add('red', 'These fish need very different water pH (soft/acid vs hard/alkaline water).');
     else if (pw < 0.7) add('orange', `The shared pH range is narrow (${pLow.toFixed(1)}-${pHigh.toFixed(1)}).`);
   }
+
+  // 4. Pair checks: behaviour, eating small fish, fin nipping
+  for (let i = 0; i < list.length; i++) {
+    for (let j = i + 1; j < list.length; j++) {
+      const a = list[i].sp;
+      const b = list[j].sp;
+      const ra = RANK[a.temperament];
+      const rb = RANK[b.temperament];
+      if ((ra === 2 && rb === 0) || (ra === 0 && rb === 2)) {
+        const bully = ra === 2 ? a : b;
+        const victim = ra === 2 ? b : a;
+        add('red', `${bully.name} is aggressive and may attack ${victim.name}.`);
+      } else if (Math.abs(ra - rb) === 1 && Math.max(ra, rb) >= 1) {
+        const rough = ra > rb ? a : b;
+        const calm = ra > rb ? b : a;
+        add('orange', `${rough.name} can be pushy or territorial with ${calm.name}.`);
+      }
+      for (const [big, small] of [[a, b], [b, a]]) {
+        if (big.eatsSmall && big.sizeCm >= small.sizeCm * 3) {
+          add('red', `${big.name} may eat ${small.name} (it is much smaller).`);
+        }
+      }
+      for (const [nip, fancy] of [[a, b], [b, a]]) {
+        if (nip.nipper && fancy.longFin) {
+          add('red', `${nip.name} nips the long fins of ${fancy.name}.`);
+        }
+      }
+    }
+  }
+
+  
 }
