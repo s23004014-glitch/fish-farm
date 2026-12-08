@@ -9,10 +9,8 @@ export function findSpecies(name) {
 
 }
 
-const checkCompatibility = () => {
-  return (
-    <div>checkCompatibility</div>
-  )
+// items = [{ name: 'Guppy', qty: 3 }], tankLitres = 100
+export function checkCompatibility(items, tankLitres) {
+  const issues = [];
+  const add = (level, text) => issues.push({ level, text });
 }
-
-export default checkCompatibility
