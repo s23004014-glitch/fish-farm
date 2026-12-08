@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useEffect } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { useState } from 'react'
 
@@ -17,6 +17,12 @@ const TankChecker = () => {
     const [result, setResult] = useState(null);
     const [error, setError] = useState('');
     const [loading, setLoading] = useState(false);
+
+    useEffect(() => {
+        api.get('/compat/species').then((res) => {
+            setSpecies(res.data);
+        })
+    }, [params]);
 
   return (
     <div>TankChecker</div>
