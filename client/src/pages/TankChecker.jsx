@@ -12,6 +12,11 @@ const TankChecker = () => {
 
     const [params] = useSearchParams();
     const [species, setSpecies] = useState([]);
+    const [tank, setTank] = useState(100);
+    const [rows, setRows] = useState([{ name: '', qty: 1 }]);
+    const [result, setResult] = useState(null);
+    const [error, setError] = useState('');
+    const [loading, setLoading] = useState(false);
 
   return (
     <div>TankChecker</div>
