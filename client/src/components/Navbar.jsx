@@ -40,6 +40,7 @@ const links = [
   { to: "/fish", label: "Fish" },
   { to: "/about", label: "About" },
   { to: "/contact", label: "Contact" },
+  { to: "/tank-checker", label: "Tank Checker" },
 ];
 
 export default function Navbar() {

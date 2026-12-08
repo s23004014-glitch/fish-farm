@@ -45,7 +45,7 @@ export default function ManageOrders() {
     if (status === order.orderStatus) return;
     if (status === "Cancelled") {
       const extra = order.paymentStatus === "Paid" ? " This order is PAID. You must refund the buyer by hand in PayHere." : "";
-      if (!window.confirm(`Cancel this order? The fish stock will be returned.${extra}`)) return;
+      // if (!window.confirm(`Cancel this order? The fish stock will be returned.${extra}`)) return;
     }
     setBusyId(order._id);
     try {
@@ -73,7 +73,7 @@ export default function ManageOrders() {
   };
 
   const remove = async (order) => {
-    if (!window.confirm("Delete this order for good? An active order will return its stock.")) return;
+    // if (!window.confirm("Delete this order for good? An active order will return its stock.")) return;
     setBusyId(order._id);
     try {
       await api.delete(`/orders/${order._id}`);

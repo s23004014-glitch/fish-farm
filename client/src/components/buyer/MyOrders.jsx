@@ -65,7 +65,7 @@ export default function MyOrders() {
   }, [load]);
 
   const cancel = async (order) => {
-    if (!window.confirm("Cancel this order?")) return;
+    // if (!window.confirm("Cancel this order?")) return;
     setBusyId(order._id);
     try {
       await api.put(`/orders/${order._id}/cancel`);
@@ -79,7 +79,7 @@ export default function MyOrders() {
   };
 
   const remove = async (order) => {
-    if (!window.confirm("Delete this order from your list?")) return;
+    // if (!window.confirm("Delete this order from your list?")) return;
     setBusyId(order._id);
     try {
       await api.delete(`/orders/${order._id}`);

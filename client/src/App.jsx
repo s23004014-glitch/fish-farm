@@ -15,6 +15,7 @@ import AdminPanel from "./pages/AdminPanel.jsx";
 import About from "./pages/About.jsx";
 import Contact from "./pages/Contact.jsx";
 import Login from "./pages/Login.jsx";
+import TankChecker from "./pages/TankChecker.jsx";
 
 // Go to the top of the page every time the page changes
 function ScrollToTop() {
@@ -68,10 +69,11 @@ export default function App() {
           {/* Admin only */}
           <Route path="/admin" element={<ProtectedRoute role="admin"><AdminPanel /></ProtectedRoute>} />
 
+          <Route path="/tank-checker" element={<TankChecker />} />
+
           <Route path="*" element={<NotFound />} />
         </Routes>
       </main>
-
     </div>
   );
 }
