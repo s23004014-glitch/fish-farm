@@ -21,7 +21,11 @@ const TankChecker = () => {
     useEffect(() => {
         api.get('/compat/species').then((res) => {
             setSpecies(res.data);
+            const wanted = (params.get('fish') || '').toLowerCase();
+            const match = res.data.find((s) => wanted && wanted.includes(s.name.toLowerCase()));
+            if (match) setRows([{ name: match.name, qty: 1 }]);
         })
+        .catch(() => setError('Could not load the fish list. Is the server running?'));
     }, [params]);
 
   return (
