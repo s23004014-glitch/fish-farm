@@ -88,5 +88,10 @@ export function checkCompatibility(items, tankLitres) {
     }
   }
 
-  
+  // 5. Fish that live alone, and fish that need a group
+  for (const { sp, qty } of list) {
+    if (sp.keepAlone && qty > 1) add('red', `${sp.name} fight each other. Keep only one.`);
+    else if (sp.keepAlone && list.length > 1) add('orange', `${sp.name} is best kept alone or with very calm fish.`);
+    if (sp.school > 1 && qty < sp.school) add('orange', `${sp.name} feels safe in groups. Keep at least ${sp.school}.`);
+  }
 }
