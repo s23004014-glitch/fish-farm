@@ -16,4 +16,19 @@ export function checkCompatibility(items, tankLitres) {
 
   // 1. Match every name to a species and join duplicates
   const merged = new Map();
+
+  for (const it of items) {
+    const sp = findSpecies(it.name);
+    if (!sp) {
+      add('orange', `We have no care data for "${it.name}", so it was not checked.`);
+      continue;
+    }
+    const old = merged.get(sp.key);
+    merged.set(sp.key, { sp, qty: (old ? old.qty : 0) + it.qty });
+  }
+
+  const list = [...merged.values()];
+  if (list.length === 0) {
+    return { level: 'orange', issues, litresNeeded: 0, species: [] };
+  }
 }
