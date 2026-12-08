@@ -43,4 +43,19 @@ export function checkCompatibility(items, tankLitres) {
     const level = needed > tankLitres * 1.3 ? 'red' : 'orange';
     add(level, `Too many fish for this tank: about ${needed} L is needed, your tank is ${tankLitres} L.`);
   }
+
+  // 3. Water temperature and pH (only when there is more than one species)
+  if (list.length > 1) {
+    const tLow = Math.max(...list.map((x) => x.sp.temp[0]));
+    const tHigh = Math.min(...list.map((x) => x.sp.temp[1]));
+    const tw = tHigh - tLow;
+    if (tw < 1) add('red', 'These fish need different water temperatures, so they cannot live together.');
+    else if (tw < 3) add('orange', `The shared temperature range is narrow (${tLow}-${tHigh} °C). Keep it very stable.`);
+
+    const pLow = Math.max(...list.map((x) => x.sp.ph[0]));
+    const pHigh = Math.min(...list.map((x) => x.sp.ph[1]));
+    const pw = pHigh - pLow;
+    if (pw < 0.3) add('red', 'These fish need very different water pH (soft/acid vs hard/alkaline water).');
+    else if (pw < 0.7) add('orange', `The shared pH range is narrow (${pLow.toFixed(1)}-${pHigh.toFixed(1)}).`);
+  }
 }
