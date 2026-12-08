@@ -28,6 +28,12 @@ const TankChecker = () => {
         .catch(() => setError('Could not load the fish list. Is the server running?'));
     }, [params]);
 
+    const updateRow = (i, field, value) =>
+    setRows((r) => r.map((row, idx) => (idx === i ? { ...row, [field]: value } : row)));
+    const addRow = () => rows.length < 10 && setRows((r) => [...r, { name: '', qty: 1 }]);
+    const removeRow = (i) => setRows((r) => (r.length > 1 ? r.filter((_, idx) => idx !== i) : r));
+
+
   return (
     <div>TankChecker</div>
   )
