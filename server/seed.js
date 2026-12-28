@@ -3,7 +3,6 @@ import mongoose from "mongoose";
 import connectDB from "./config/db.js";
 import User from "./models/User.js";
 import Fish from "./models/Fish.js";
-import { getMaxListeners } from "nodemailer/lib/xoauth2/index.js";
 
 const fishList = [
   { name: "Guppy", price: 250, size: "3-5 cm", stock: 40, description: "Small, colorful and very active. A great first fish.", careTips: "Keep water at 24-27°C. Feed twice a day in small amounts." },
@@ -29,7 +28,7 @@ const seed = async () => {
   if (!existing) {
     await User.create({
       name: "Farm Admin",
-      email: jayarathne23@gmail.com,
+      email: adminEmail,
       phone: "0771234567",
       password: process.env.ADMIN_PASSWORD,
       role: "admin",
