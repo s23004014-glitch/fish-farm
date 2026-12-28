@@ -146,6 +146,8 @@ export default function FishDetails() {
             <button onClick={handleAdd} disabled={outOfStock} className="btn-primary flex-1 px-8 py-3">
               {outOfStock ? "Out of stock" : "Add to Cart"}
             </button>
+
+            <Link to={`/tank-checker?fish=${encodeURIComponent(fish.name)}`}>Check tank compatibility</Link>
           </div>
         </div>
       </div>

@@ -39,15 +39,15 @@ const SHAPES = {
 const PALETTES = [
   { match: /betta|fighter/i, shape: "veil", body: ["#ff5a6e", "#8a1650"], fin: "#ff9a52", stripe: "rgba(255,255,255,0)" },
   { match: /guppy/i, shape: "classic", body: ["#38e0d0", "#1b62d8"], fin: "#ffb347", stripe: "rgba(255,255,255,.5)" },
-  { match: /angel/i, shape: "disc", body: ["#f4f7f2", "#8fb1c2"], fin: "#cfe3ee", stripe: "#1d2e38" },
-  { match: /discus/i, shape: "disc", body: ["#ff8a3d", "#c2410c"], fin: "#ffd29a", stripe: "#7c2d12" },
-  { match: /neon|tetra/i, shape: "classic", body: ["#38b6ff", "#0a3b99"], fin: "#9ef0ff", stripe: "#ff3b57" },
-  { match: /gold|oranda/i, shape: "disc", body: ["#ffb020", "#ff5a1f"], fin: "#ffd37a", stripe: "rgba(255,255,255,.45)" },
-  { match: /koi/i, shape: "classic", body: ["#ffffff", "#ff7043"], fin: "#ffd0b8", stripe: "#e53935" },
-  { match: /oscar/i, shape: "disc", body: ["#4b5563", "#111827"], fin: "#f97316", stripe: "#f97316" },
-  { match: /molly|platy/i, shape: "classic", body: ["#a78bfa", "#4c1d95"], fin: "#f0abfc", stripe: "rgba(255,255,255,.4)" },
-  { match: /flowerhorn/i, shape: "disc", body: ["#fb7185", "#9f1239"], fin: "#fda4af", stripe: "#fde047" },
-  { match: /arowana/i, shape: "classic", body: ["#e5e7eb", "#6b7280"], fin: "#d1d5db", stripe: "rgba(255,255,255,.5)" },
+  // { match: /angel/i, shape: "disc", body: ["#f4f7f2", "#8fb1c2"], fin: "#cfe3ee", stripe: "#1d2e38" },
+  // { match: /discus/i, shape: "disc", body: ["#ff8a3d", "#c2410c"], fin: "#ffd29a", stripe: "#7c2d12" },
+  // { match: /neon|tetra/i, shape: "classic", body: ["#38b6ff", "#0a3b99"], fin: "#9ef0ff", stripe: "#ff3b57" },
+  // { match: /gold|oranda/i, shape: "disc", body: ["#ffb020", "#ff5a1f"], fin: "#ffd37a", stripe: "rgba(255,255,255,.45)" },
+  // { match: /koi/i, shape: "classic", body: ["#ffffff", "#ff7043"], fin: "#ffd0b8", stripe: "#e53935" },
+  // { match: /oscar/i, shape: "disc", body: ["#4b5563", "#111827"], fin: "#f97316", stripe: "#f97316" },
+  // { match: /molly|platy/i, shape: "classic", body: ["#a78bfa", "#4c1d95"], fin: "#f0abfc", stripe: "rgba(255,255,255,.4)" },
+  // { match: /flowerhorn/i, shape: "disc", body: ["#fb7185", "#9f1239"], fin: "#fda4af", stripe: "#fde047" },
+  // { match: /arowana/i, shape: "classic", body: ["#e5e7eb", "#6b7280"], fin: "#d1d5db", stripe: "rgba(255,255,255,.5)" },
 ];
 
 // Fish with an unknown name get one of these, always the same one for the same name
@@ -307,7 +307,7 @@ export default function FishCard({ fish }) {
             onClick={handleAdd}
             disabled={outOfStock}
             aria-label={`Add ${fish.name} to cart`}
-            className="rounded-full border border-white/20 bg-gradient-to-r from-aqua-400 to-ocean-600 px-[18px] py-2.5 text-sm font-bold text-white shadow-lg transition duration-200 hover:-translate-y-px hover:brightness-110 active:scale-95 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:translate-y-0 disabled:hover:brightness-100"
+            className="rounded-full border border-white/20 bg-gradient-to-r from-aqua-400 to-ocean-600 px-[12px] py-2.5 text-sm font-bold text-white shadow-lg transition duration-200 hover:-translate-y-px hover:brightness-110 active:scale-95 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:translate-y-0 disabled:hover:brightness-100"
           >
             {outOfStock ? "Out of stock" : "Add to cart"}
           </button>

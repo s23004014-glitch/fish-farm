@@ -8,9 +8,10 @@ import FeedbackList from "../components/FeedbackList.jsx";
 import Reveal from "../components/Reveal.jsx";
 import Spinner from "../components/Spinner.jsx";
 import { FARM } from "../config.js";
+import Footer from "../components/Footer.jsx";
 
 // Bubble sizes and positions (fixed values, so React renders the same every time)
-const BUBBLES = Array.from({ length: 14 }, (_, i) => ({
+const BUBBLES = Array.from({ length: 20 }, (_, i) => ({
   id: i,
   size: 8 + ((i * 7) % 22),
   left: 4 + ((i * 53) % 92),
@@ -50,8 +51,16 @@ export default function Home() {
         .timeline({ defaults: { ease: "power3.out" } })
         .fromTo(".hero-video", { scale: 1.18 }, { scale: 1, duration: 2.4, ease: "power2.out" }, 0)
         .from(".hero-word", { yPercent: 110, opacity: 0, duration: 0.9, stagger: 0.12 }, 0.2)
-        .from(".hero-fade", { y: 24, opacity: 0, duration: 0.8, stagger: 0.12 }, "-=0.4");
+        .fromTo(
+          ".hero-fade",
+          { y: 24, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.8, stagger: 0.12, clearProps: "transform,opacity" },
+          0.8
+      );
 
+      gsap.to(".hero-fades", { y: 24, opacity: 1 },
+          { y: 0, opacity: 0, duration: 0.8, stagger: 0.12, clearProps: "transform,opacity" },);
+      
       // 2. Scrolling down: the video moves slower than the page, the text fades away
       gsap.to(videoWrapRef.current, {
         yPercent: 8,
@@ -113,28 +122,29 @@ export default function Home() {
         <div ref={contentRef} className="relative z-10 mx-auto max-w-3xl px-4 text-center">
           <h1 className="text-4xl font-bold leading-tight sm:text-5xl md:text-6xl">
             <span className="inline-block overflow-hidden pb-2 align-bottom">
-              <span className="hero-word inline-block">Bring the</span>
+              <span className="hero-word inline-block">Discover the</span>
             </span>{" "}
             <span className="inline-block overflow-hidden pb-2 align-bottom">
-              <span className="hero-word inline-block bg-gradient-to-r from-aqua-300 to-lagoon-400 bg-clip-text text-transparent">Ocean</span>
+              <span className="hero-word inline-block bg-gradient-to-r from-aqua-300 to-lagoon-400 bg-clip-text text-transparent">Beauty of Aquatic</span>
             </span>{" "}
             <span className="inline-block overflow-hidden pb-2 align-bottom">
-              <span className="hero-word inline-block">Home</span>
+              <span className="hero-word inline-block">Life</span>
             </span>
           </h1>
 
-          <p className="hero-fade mx-auto mt-5 max-w-xl text-base text-white/80 sm:text-lg">
+          <p className="hero-fade mx-auto mt-5 max-w-xl text-base text-white/80 sm:text-lg italic">
             {FARM.tagline}. Healthy fish, safe delivery and friendly advice, straight from our farm.
           </p>
 
           <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
-            <button onClick={scrollToFish} className="hero-fade btn-primary px-8 py-3 text-lg">
+            <button onClick={scrollToFish} className="hero-fades btn-primary px-8 py-3">
               Shop Fish
             </button>
-            <Link to="/about" className="hero-fade btn-outline px-8 py-3 text-lg">
+            <Link to="/about" className="hero-fades btn-outline px-8 py-3 text-lg">
               About Us
             </Link>
           </div>
+
         </div>
 
         <div className="hero-fade absolute bottom-6 left-1/2 z-10 -translate-x-1/2 text-center text-xs tracking-widest text-white/60">
@@ -178,6 +188,8 @@ export default function Home() {
 
       {/* 4. Feedback */}
       <FeedbackList />
+
+      <Footer/>
     </div>
   );
 }

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Navigate, useLocation } from "react-router-dom";
+import { Navigate, useLocation, useNavigate } from "react-router-dom";
 import { GoogleLogin } from "@react-oauth/google";
 import toast from "react-hot-toast";
 import { useAuth } from "../context/AuthContext.jsx";
@@ -10,6 +10,7 @@ import { FARM } from "../config.js";
 export default function Login() {
   const { user, login, register, googleLogin } = useAuth();
   const location = useLocation();
+  const navigate = useNavigate(); // NEW
 
   const [mode, setMode] = useState("login"); // "login" or "register"
   const [form, setForm] = useState({ name: "", email: "", phone: "", password: "" });
@@ -17,7 +18,7 @@ export default function Login() {
 
   const setField = (name, value) => setForm((f) => ({ ...f, [name]: value }));
 
-  // Already logged in (or just logged in): go back where the user came from
+  // Backup: already logged in (or Google/register login): admin -> /admin, others -> back or Home
   if (user) {
     const target = user.role === "admin" ? "/admin" : location.state?.from || "/";
     return <Navigate to={target} replace />;
@@ -35,8 +36,15 @@ export default function Login() {
     setSubmitting(true);
     try {
       if (mode === "login") {
-        await login(form.email.trim(), form.password);
+        // CHANGED: login() returns the user, so we can check the role
+        const loggedIn = await login(form.email.trim(), form.password);
         toast.success("Welcome back!");
+
+        if (loggedIn?.role === "admin") {
+          navigate("/admin", { replace: true });
+        } else if (loggedIn) {
+          navigate(location.state?.from || "/", { replace: true });
+        }
       } else {
         await register({
           name: form.name.trim(),

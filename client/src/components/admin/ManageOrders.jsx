@@ -73,7 +73,7 @@ export default function ManageOrders() {
   };
 
   const remove = async (order) => {
-    if (!window.confirm("Delete this order for good? An active order will return its stock.")) return;
+    // if (!window.confirm("Delete this order for good? An active order will return its stock.")) return;
     setBusyId(order._id);
     try {
       await api.delete(`/orders/${order._id}`);

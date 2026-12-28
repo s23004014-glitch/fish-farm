@@ -18,7 +18,7 @@ const SocialIcon = ({ href, label, children }) => (
 export default function Footer() {
   return (
     <footer className="mt-16 border-t border-white/10 bg-gradient-to-b from-navy-800 to-navy-900">
-      <div className="mx-auto grid max-w-7xl gap-10 px-4 py-12 sm:grid-cols-2 sm:px-6 lg:grid-cols-4 lg:px-8">
+      <div className="mx-auto grid max-w-7xl gap-10 px-4 mr-2.5 py-12 sm:grid-cols-2 sm:px-6 lg:grid-cols-4 lg:px-8">
         {/* Brand */}
         <div>
           <div className="flex items-center gap-2">

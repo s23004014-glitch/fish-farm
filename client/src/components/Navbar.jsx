@@ -35,11 +35,20 @@ const CloseIcon = () => (
   </Icon>
 );
 
+// Menu for visitors and buyers
 const links = [
   { to: "/", label: "Home" },
   { to: "/fish", label: "Fish" },
   { to: "/about", label: "About" },
   { to: "/contact", label: "Contact" },
+  { to: "/tank-checker", label: "Tank Checker" },
+];
+
+// Menu for the admin: only Home and the Dashboard
+const adminLinks = [
+  { to: "/", label: "Home" },
+  { to: "/fish", label: "Fish" },
+  { to: "/admin", label: "Dashboard" },
 ];
 
 export default function Navbar() {
@@ -47,6 +56,9 @@ export default function Navbar() {
   const { cartCount } = useCart();
   const { pathname } = useLocation();
   const navigate = useNavigate();
+
+  const isAdmin = user?.role === "admin";
+  const navLinks = isAdmin ? adminLinks : links;
 
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -105,13 +117,12 @@ export default function Navbar() {
     }`;
 
   // Menu items for the logged-in user (same for desktop dropdown and mobile menu)
-  const userItems =
-    user?.role === "admin"
-      ? [{ to: "/admin", label: "Admin Panel" }]
-      : [
-          { to: "/buyer", label: "Buyer Panel" },
-          { to: "/buyer?tab=orders", label: "My Orders" },
-        ];
+  const userItems = isAdmin
+    ? [{ to: "/admin", label: "Admin Panel" }]
+    : [
+        { to: "/buyer", label: "Buyer Panel" },
+        { to: "/buyer?tab=orders", label: "My Orders" },
+      ];
 
   return (
     <header
@@ -132,7 +143,7 @@ export default function Navbar() {
 
         {/* Center links (desktop) */}
         <div className="hidden items-center gap-1 md:flex">
-          {links.map((l) => (
+          {navLinks.map((l) => (
             <NavLink key={l.to} to={l.to} end={l.to === "/"} className={linkClass}>
               {l.label}
             </NavLink>
@@ -146,7 +157,7 @@ export default function Navbar() {
           </button>
 
           {/* Admin does not buy, so no cart for admin */}
-          {user?.role !== "admin" && (
+          {!isAdmin && (
             <Link to="/cart" aria-label="Cart" className="relative rounded-full p-2 transition hover:bg-white/10">
               <CartIcon />
               {cartCount > 0 && (
@@ -201,8 +212,13 @@ export default function Navbar() {
       {/* Mobile menu */}
       {menuOpen && (
         <div className="space-y-1 border-t border-white/10 px-4 pb-4 pt-2 md:hidden">
-          {links.map((l) => (
-            <NavLink key={l.to} to={l.to} end={l.to === "/"} className={({ isActive }) => `block rounded-lg px-4 py-3 ${isActive ? "bg-white/15 text-aqua-400" : "hover:bg-white/10"}`}>
+          {navLinks.map((l) => (
+            <NavLink
+              key={l.to}
+              to={l.to}
+              end={l.to === "/"}
+              className={({ isActive }) => `block rounded-lg px-4 py-3 ${isActive ? "bg-white/15 text-aqua-400" : "hover:bg-white/10"}`}
+            >
               {l.label}
             </NavLink>
           ))}

@@ -98,17 +98,6 @@ export default function About() {
             </div>
           ))}
         </Reveal>
-
-        {whatsappLink && (
-          <a
-            href={`${whatsappLink}?text=${encodeURIComponent("Hello! I have a question about your fish.")}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="wa-btn btn-primary mt-8 !from-emerald-500 !to-emerald-400 px-8 py-3"
-          >
-            💬 Chat with us on WhatsApp
-          </a>
-        )}
       </section>
 
       {/* 3. Feedback */}
