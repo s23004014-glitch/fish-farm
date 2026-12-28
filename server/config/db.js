@@ -8,8 +8,7 @@ const connectDB = async () => {
     console.log(`MongoDB connected: ${conn.connection.host}`);
   } catch (error) {
     console.error("MongoDB connection failed:", error.message);
-    process.exit(1); 
-    // stop the app if the database is not available
+    process.exit(1); // stop the app if the database is not available
   }
 };
 

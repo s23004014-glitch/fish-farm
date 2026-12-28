@@ -23,8 +23,7 @@ export const startPayhere = asyncHandler(async (req, res) => {
   }
 
   const orderId = order._id.toString();
-  const amount = order.totalAmount.toFixed(2); 
-  // PayHere needs 2 decimals
+  const amount = order.totalAmount.toFixed(2); // PayHere needs 2 decimals
   const [firstName, ...rest] = order.delivery.name.split(" ");
 
   const fields = {
@@ -41,8 +40,7 @@ export const startPayhere = asyncHandler(async (req, res) => {
     email: req.user.email,
     phone: order.delivery.phone,
     address: order.delivery.address,
-    city: "Colombo", 
-    // PayHere needs a city. We do not collect one, so this is a fixed value.
+    city: "Colombo", // PayHere needs a city. We do not collect one, so this is a fixed value.
     country: "Sri Lanka",
     hash: makePayhereHash(orderId, amount, "LKR"),
   };
@@ -96,7 +94,7 @@ export const payhereNotify = asyncHandler(async (req, res) => {
       console.error("Payment received for a CANCELLED order. Refund needed. Order:", order_id);
     }
   } else if (code < 0) {
-    // FAILED before we marked it paid
+    // FAILED / CANCELLED / CHARGEBACK before we marked it paid
     const failed = await Order.findOneAndUpdate(
       { _id: order_id, paymentStatus: "Pending", orderStatus: "Pending Payment" },
       { paymentStatus: "Failed", orderStatus: "Cancelled" },
@@ -104,6 +102,7 @@ export const payhereNotify = asyncHandler(async (req, res) => {
     );
     if (failed) await restoreStock(failed._id);
   }
+  // code 0 means "pending", we do nothing and wait for the next call
 
   res.status(200).send("OK");
 });

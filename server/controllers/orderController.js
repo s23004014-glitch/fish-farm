@@ -4,7 +4,7 @@ import asyncHandler from "../utils/asyncHandler.js";
 import { sendOrderEmail } from "../utils/sendEmail.js";
 import { restoreStock } from "../utils/stock.js";
 
-// POST /api/orders 
+// POST /api/orders   (buyer)
 // We NEVER trust the price or total from the frontend. We read them from the database.
 export const createOrder = asyncHandler(async (req, res) => {
   const { items, delivery, paymentMethod } = req.body;
@@ -15,8 +15,7 @@ export const createOrder = asyncHandler(async (req, res) => {
     wanted.set(item.fishId, (wanted.get(item.fishId) || 0) + item.quantity);
   }
 
-  const reserved = []; 
-  // stock we already took (so we can give it back on error)
+  const reserved = []; // stock we already took (so we can give it back on error)
   const orderItems = [];
   let order;
 
@@ -40,8 +39,7 @@ export const createOrder = asyncHandler(async (req, res) => {
       orderItems.push({
         fish: fish._id,
         name: fish.name,
-        price: fish.price, 
-        // price from the database
+        price: fish.price, // price from the database
         quantity,
         image: fish.image,
       });
@@ -68,18 +66,19 @@ export const createOrder = asyncHandler(async (req, res) => {
     throw error;
   }
 
+  // COD: send the thank-you email now. Card: we send it after payment is confirmed.
   if (paymentMethod === "COD") sendOrderEmail(req.user.email, order);
 
   res.status(201).json(order);
 });
 
-// GET /api/orders/my for buyer
+// GET /api/orders/my   (buyer)
 export const getMyOrders = asyncHandler(async (req, res) => {
   const orders = await Order.find({ user: req.user._id }).sort({ createdAt: -1 });
   res.json(orders);
 });
 
-// GET /api/orders/:id for owner or admin
+// GET /api/orders/:id   (the owner or admin)
 export const getOrderById = asyncHandler(async (req, res) => {
   const order = await Order.findById(req.params.id);
   if (!order) {
@@ -94,7 +93,8 @@ export const getOrderById = asyncHandler(async (req, res) => {
   res.json(order);
 });
 
-// PUT /api/orders/:id/cancel by buyer, only if not paid yet. Admin can cancel any order at any time.
+// PUT /api/orders/:id/cancel   (buyer, own order)
+// Allowed only before shipping and only if not paid yet.
 export const cancelOrder = asyncHandler(async (req, res) => {
   const order = await Order.findOneAndUpdate(
     {
@@ -116,7 +116,7 @@ export const cancelOrder = asyncHandler(async (req, res) => {
   res.json(order);
 });
 
-// DELETE /api/orders/:id buyer can delete only their own cancelled or delivered orders. Admin can delete any order at any time.
+// DELETE /api/orders/:id   (buyer: own order, admin: any order)
 export const deleteOrder = asyncHandler(async (req, res) => {
   const order = await Order.findById(req.params.id);
   if (!order) {

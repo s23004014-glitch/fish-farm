@@ -10,7 +10,7 @@ const fishSchema = new mongoose.Schema(
     description: { type: String, trim: true, default: "" },
     careTips: { type: String, trim: true, default: "" },
     stock: { type: Number, required: true, min: 0, default: 0 },
-    image: { type: String, default: "" }, // image upload
+    image: { type: String, default: "" }, // example: /uploads/12345.jpg
   },
   {
     timestamps: true,
@@ -18,7 +18,7 @@ const fishSchema = new mongoose.Schema(
   }
 );
 
-// Extra field for the frontend check the stock: "In stock", "Low stock" or "Out of stock"
+// Extra field sent to the frontend: "In stock", "Low stock" or "Out of stock"
 fishSchema.virtual("stockStatus").get(function () {
   if (this.stock <= 0) return "Out of stock";
   if (this.stock <= LOW_STOCK_LIMIT) return "Low stock";

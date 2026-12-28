@@ -4,7 +4,7 @@ import asyncHandler from "../utils/asyncHandler.js";
 import { sendOrderEmail } from "../utils/sendEmail.js";
 import { charge } from "../utils/mockGateway.js";
 
-// catches typing mistakes in card numbers
+// Luhn check: catches typing mistakes in card numbers
 const luhnOk = (digits) => {
   let sum = 0;
   let double = false;
@@ -37,7 +37,7 @@ export const payWithTestCard = asyncHandler(async (req, res) => {
     throw new Error("This card has expired");
   }
 
-  // 2. The order must be ours and still waiting for payment -> checked BEFORE charging
+  // 2. The order must be ours and still waiting for payment (checked BEFORE charging)
   const order = await Order.findOne({ _id: orderId, user: req.user._id });
   if (!order) {
     res.status(404);
@@ -55,7 +55,7 @@ export const payWithTestCard = asyncHandler(async (req, res) => {
     throw new Error(result.reason);
   }
 
-  // 4. Mark paid. only one can succeed, if the order was already paid it's ok
+  // 4. Mark paid. This works only once, so a double click cannot pay twice.
   const paid = await Order.findOneAndUpdate(
     { _id: order._id, paymentStatus: "Pending", orderStatus: "Pending Payment" },
     { paymentStatus: "Paid", orderStatus: "Pending", payherePaymentId: result.paymentId, paidAt: new Date() },

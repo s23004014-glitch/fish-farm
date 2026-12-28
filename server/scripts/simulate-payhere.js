@@ -1,5 +1,5 @@
 // Usage: node scripts/simulate-payhere.js <orderId> <amount> [statusCode]
-// Example: node scripts/simulate-payhere.js
+// Example: node scripts/simulate-payhere.js 66f1... 1500.00 2
 import "dotenv/config";
 import crypto from "crypto";
 

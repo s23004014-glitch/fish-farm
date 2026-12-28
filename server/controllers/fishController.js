@@ -10,7 +10,7 @@ const removeImage = (imagePath) => {
   fs.unlink(path.resolve("uploads", path.basename(imagePath)), () => {});
 };
 
-// GET /api/fish limit=9 gives only 9 fish
+// GET /api/fish   (public)  ?limit=9 gives only 9 fish
 export const getFish = asyncHandler(async (req, res) => {
   const limit = Math.min(parseInt(req.query.limit) || 0, 100);
   const query = Fish.find().sort({ createdAt: -1 });
@@ -18,7 +18,7 @@ export const getFish = asyncHandler(async (req, res) => {
   res.json(await query);
 });
 
-// GET /api/fish/:id  for all
+// GET /api/fish/:id   (public)
 export const getFishById = asyncHandler(async (req, res) => {
   const fish = await Fish.findById(req.params.id);
   if (!fish) {
@@ -28,14 +28,14 @@ export const getFishById = asyncHandler(async (req, res) => {
   res.json(fish);
 });
 
-// POST /api/fish  for admin
+// POST /api/fish   (admin)
 export const createFish = asyncHandler(async (req, res) => {
   const image = req.file ? `/uploads/${req.file.filename}` : "";
   const fish = await Fish.create({ ...req.body, image });
   res.status(201).json(fish);
 });
 
-// PUT /api/fish/:id  for admin
+// PUT /api/fish/:id   (admin)
 export const updateFish = asyncHandler(async (req, res) => {
   const fish = await Fish.findById(req.params.id);
   if (!fish) {
@@ -50,8 +50,7 @@ export const updateFish = asyncHandler(async (req, res) => {
   });
 
   if (req.file) {
-    removeImage(fish.image); 
-    // delete the old image
+    removeImage(fish.image); // delete the old image
     fish.image = `/uploads/${req.file.filename}`;
   }
 
@@ -59,7 +58,7 @@ export const updateFish = asyncHandler(async (req, res) => {
   res.json(fish);
 });
 
-// DELETE /api/fish/:id for admin
+// DELETE /api/fish/:id   (admin)
 export const deleteFish = asyncHandler(async (req, res) => {
   const fish = await Fish.findById(req.params.id);
   if (!fish) {

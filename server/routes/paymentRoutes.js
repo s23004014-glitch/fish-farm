@@ -8,7 +8,7 @@ import { orderIdSchema, testCardSchema } from "../utils/schemas.js";
 
 const router = express.Router();
 
-// Demo route -> works only when ENABLE_TEST_CARD=true and NEVER in production
+// Demo route: works only when ENABLE_TEST_CARD=true and NEVER in production
 const demoOnly = (req, res, next) => {
   if (process.env.ENABLE_TEST_CARD !== "true" || process.env.NODE_ENV === "production") {
     return res.status(404).json({ message: "Not found" });
@@ -23,9 +23,7 @@ const noStore = (req, res, next) => {
 };
 
 router.post("/payhere/start", protect, buyerOnly, validate(orderIdSchema), startPayhere);
-
 // No login here: PayHere calls this. Safety comes from the md5sig check.
-
 router.post("/payhere/notify", payhereNotify);
 
 router.post("/test-card/pay", demoOnly, protect, buyerOnly, noStore, cardLimiter, validate(testCardSchema), payWithTestCard);

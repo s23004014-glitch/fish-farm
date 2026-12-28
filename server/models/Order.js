@@ -3,7 +3,7 @@ import mongoose from "mongoose";
 const orderItemSchema = new mongoose.Schema(
   {
     fish: { type: mongoose.Schema.Types.ObjectId, ref: "Fish", required: true },
-    //we copy name, price and image so old orders never change
+    // Snapshot: we copy name, price and image so old orders never change
     name: { type: String, required: true },
     price: { type: Number, required: true },
     quantity: { type: Number, required: true, min: 1 },

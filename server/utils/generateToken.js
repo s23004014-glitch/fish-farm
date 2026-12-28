@@ -2,11 +2,10 @@ import jwt from "jsonwebtoken";
 
 const isProd = process.env.NODE_ENV === "production";
 
-// Cooking - JavaScript in the browser cannot read this cookie (httpOnly)
+// Cookie settings: JavaScript in the browser cannot read this cookie (httpOnly)
 const cookieOptions = {
   httpOnly: true,
-  secure: isProd, 
-  // https only in production
+  secure: isProd, // https only in production
   sameSite: isProd ? "none" : "lax",
 };
 

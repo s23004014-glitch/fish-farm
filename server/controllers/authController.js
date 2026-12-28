@@ -3,7 +3,7 @@ import User from "../models/User.js";
 import asyncHandler from "../utils/asyncHandler.js";
 import { generateToken, clearToken } from "../utils/generateToken.js";
 
-// What we send back about a user withou password or other sensitive info
+// What we send back about a user (never the password)
 const userData = (user) => ({
   _id: user._id,
   name: user.name,
@@ -35,7 +35,7 @@ export const login = asyncHandler(async (req, res) => {
 
   const user = await User.findOne({ email }).select("+password");
 
-  // Same message for wrong email and wrong password
+  // Same message for wrong email and wrong password (do not help attackers)
   if (!user || !user.password || !(await user.matchPassword(password))) {
     res.status(401);
     throw new Error("Invalid email or password");
@@ -45,7 +45,7 @@ export const login = asyncHandler(async (req, res) => {
   res.json(userData(user));
 });
 
-// POST /api/auth/google in this frontend sends the Google idToken
+// POST /api/auth/google  (frontend sends the Google idToken)
 export const googleLogin = asyncHandler(async (req, res) => {
   const client = new OAuth2Client(process.env.GOOGLE_CLIENT_ID);
 
@@ -69,8 +69,7 @@ export const googleLogin = asyncHandler(async (req, res) => {
       googleId: payload.sub,
     });
   } else if (!user.googleId) {
-    user.googleId = payload.sub; 
-    // link Google to the existing account
+    user.googleId = payload.sub; // link Google to the existing account
     await user.save();
   }
 
@@ -84,7 +83,7 @@ export const logout = asyncHandler(async (req, res) => {
   res.json({ message: "Logged out" });
 });
 
-// GET /api/auth/me, frontend uses this to know who is logged in
+// GET /api/auth/me  (frontend uses this to know who is logged in)
 export const getMe = asyncHandler(async (req, res) => {
   res.json(userData(req.user));
 });

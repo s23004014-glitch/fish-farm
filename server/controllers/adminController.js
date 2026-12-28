@@ -58,13 +58,13 @@ export const updateOrderStatus = asyncHandler(async (req, res) => {
   order.orderStatus = status;
   await order.save();
 
-  //Order cancelled by admin
+  // Cancelled by admin: give the fish stock back
   if (status === "Cancelled") await restoreStock(order._id);
 
   res.json(order);
 });
 
-// PUT /api/admin/orders/:id/paid -> for Cash on Delivery orders
+// PUT /api/admin/orders/:id/paid   (for Cash on Delivery orders)
 export const markOrderPaid = asyncHandler(async (req, res) => {
   const order = await Order.findById(req.params.id);
   if (!order) {
@@ -92,13 +92,13 @@ export const getBuyers = asyncHandler(async (req, res) => {
   res.json(buyers);
 });
 
-// API  GET /api/admin/requests
+// GET /api/admin/requests
 export const getAllRequests = asyncHandler(async (req, res) => {
   const requests = await Request.find().populate("user", "name email").sort({ createdAt: -1 });
   res.json(requests);
 });
 
-// API PUT (mean update) 
+// PUT /api/admin/requests/:id/resolve
 export const resolveRequest = asyncHandler(async (req, res) => {
   const request = await Request.findByIdAndUpdate(req.params.id, { status: "Resolved" }, { new: true });
   if (!request) {
@@ -108,7 +108,7 @@ export const resolveRequest = asyncHandler(async (req, res) => {
   res.json(request);
 });
 
-// for feedback delete
+// DELETE /api/admin/feedback/:id
 export const deleteFeedback = asyncHandler(async (req, res) => {
   const feedback = await Feedback.findByIdAndDelete(req.params.id);
   if (!feedback) {

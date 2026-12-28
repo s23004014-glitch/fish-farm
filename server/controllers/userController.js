@@ -7,7 +7,7 @@ export const getProfile = asyncHandler(async (req, res) => {
   res.json({ _id, name, email, phone, address, role });
 });
 
-// PUT emial and role cannot be changed by the user, only by admin. Password is changed in a separate route.
+// PUT /api/users/profile   (email and role cannot be changed here)
 export const updateProfile = asyncHandler(async (req, res) => {
   const user = await User.findById(req.user._id);
   ["name", "phone", "address"].forEach((field) => {
@@ -17,12 +17,12 @@ export const updateProfile = asyncHandler(async (req, res) => {
   res.json({ _id: user._id, name: user.name, email: user.email, phone: user.phone, address: user.address, role: user.role });
 });
 
-// PUT for changing password, only for logged in users
+// PUT /api/users/change-password
 export const changePassword = asyncHandler(async (req, res) => {
   const { currentPassword, newPassword } = req.body;
   const user = await User.findById(req.user._id).select("+password");
 
-
+  // If the user has a password, the current one must be correct
   if (user.password) {
     if (!currentPassword || !(await user.matchPassword(currentPassword))) {
       res.status(400);
@@ -30,7 +30,7 @@ export const changePassword = asyncHandler(async (req, res) => {
     }
   }
 
-  user.password = newPassword;
+  user.password = newPassword; // the model hashes it before saving
   await user.save();
   res.json({ message: "Password changed" });
 });
