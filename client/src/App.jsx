@@ -2,7 +2,6 @@ import { useEffect } from "react";
 import { Routes, Route, Link, useLocation } from "react-router-dom";
 
 import Navbar from "./components/Navbar.jsx";
-import Footer from "./components/Footer.jsx";
 import ProtectedRoute from "./components/ProtectedRoute.jsx";
 
 import Home from "./pages/Home.jsx";
@@ -16,6 +15,8 @@ import AdminPanel from "./pages/AdminPanel.jsx";
 import About from "./pages/About.jsx";
 import Contact from "./pages/Contact.jsx";
 import Login from "./pages/Login.jsx";
+import TankChecker from './pages/TankChecker';
+import BlockAdmin from './components/BlockAdmin';
 
 // Go to the top of the page every time the page changes
 function ScrollToTop() {
@@ -60,6 +61,8 @@ export default function App() {
           <Route path="/contact" element={<Contact />} />
           <Route path="/login" element={<Login />} />
 
+          <Route path="/tank-checker" element={<TankChecker />} />
+
           {/* Buyers only */}
           <Route path="/cart" element={<ProtectedRoute role="buyer"><Cart /></ProtectedRoute>} />
           <Route path="/checkout" element={<ProtectedRoute role="buyer"><Checkout /></ProtectedRoute>} />
@@ -70,10 +73,14 @@ export default function App() {
           <Route path="/admin" element={<ProtectedRoute role="admin"><AdminPanel /></ProtectedRoute>} />
 
           <Route path="*" element={<NotFound />} />
+
+          <Route path="/about" element={<BlockAdmin><About /></BlockAdmin>} />
+          <Route path="/contact" element={<BlockAdmin><Contact /></BlockAdmin>} />
+          <Route path="/tank-checker" element={<BlockAdmin><TankChecker /></BlockAdmin>} />
         </Routes>
       </main>
 
-      <Footer />
+      {/* <Footer /> */}
     </div>
   );
 }
