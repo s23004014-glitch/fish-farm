@@ -21,6 +21,9 @@ import feedbackRoutes from "./routes/feedbackRoutes.js";
 import contactRoutes from "./routes/contactRoutes.js";
 import adminRoutes from "./routes/adminRoutes.js";
 
+import compatRoutes from './routes/compat.js';
+
+
 const app = express();
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
@@ -66,6 +69,8 @@ app.use("/api/requests", requestRoutes);
 app.use("/api/feedback", feedbackRoutes);
 app.use("/api/contact", contactRoutes);
 app.use("/api/admin", adminRoutes);
+
+app.use('/api/compat', compatRoutes);
 
 // Errors (must stay at the bottom)
 app.use(notFound);
