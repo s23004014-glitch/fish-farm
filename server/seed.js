@@ -41,7 +41,7 @@ const seed = async () => {
   // Replace all fish with the 12 sample fish
   await Fish.deleteMany();
   await Fish.insertMany(fishList);
-  console.log("12 sample fish added");
+  console.log("10 sample fish added");
 
   await mongoose.disconnect();
   process.exit(0);
